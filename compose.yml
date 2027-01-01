@@ -1,0 +1,21 @@
+services:
+  omniroute:
+    image: ${OMNIROUTE_IMAGE}
+    container_name: omniroute
+    restart: unless-stopped
+
+    ports:
+      - "${OMNIROUTE_BIND}:${OMNIROUTE_PORT}:20128"
+
+    volumes:
+      - ./data:/app/data
+
+    environment:
+      NODE_OPTIONS: ${NODE_OPTIONS}
+      OMNIROUTE_MEMORY_MB: ${OMNIROUTE_MEMORY_MB}
+      PORT: "20128"
+      REQUIRE_API_KEY: ${REQUIRE_API_KEY}
+      HOSTNAME: "0.0.0.0"
+      NODE_ENV: ${NODE_ENV}
+      OMNIROUTE_MIGRATIONS_DIR: "/app/migrations"
+      DATA_DIR: "/app/data"
